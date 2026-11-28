@@ -14,12 +14,11 @@ html=f'''<!DOCTYPE html><html><head><meta charset="utf-8"><title>Poster A1 — G
 html,body{{width:594mm;height:841mm}}
 body{{font-family:Inter;font-size:18pt;line-height:1.32;color:#1c2333;background:#f2f3f7;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;display:flex;flex-direction:column}}
 .red{{color:#c23925;font-weight:700}} .or{{color:#d8611f;font-weight:700}}
-.hdr{{background:#101b3b;color:#fff;padding:11mm 16mm 8mm}}
+.hdr{{background:#101b3b;color:#fff;padding:10mm 16mm 8mm;display:grid;grid-template-columns:1.25fr 1fr;gap:14mm;align-items:center}}
 .kick{{font-family:SG;font-weight:600;font-size:16pt;color:#b9c4f2}}
-h1{{font-family:SG;font-weight:600;font-size:62pt;line-height:1.02;margin:2.5mm 0 4mm;letter-spacing:-.01em}}
-.hrow{{display:flex;justify-content:space-between;align-items:flex-end;gap:12mm}}
-.auth{{font-size:17pt;font-weight:500}} .data{{font-size:16pt;color:#d5dbef;margin-top:1.5mm}} .data b{{color:#ffb38f}}
-.def{{background:#1d2a52;border-radius:3mm;padding:3.5mm 6mm;font-size:19pt;line-height:1.3;max-width:205mm}} .def b{{color:#fff}}
+h1{{font-family:SG;font-weight:600;font-size:62pt;line-height:1.04;margin:3mm 0 4mm;letter-spacing:-.01em;text-wrap:balance}}
+.auth{{font-size:17pt;font-weight:500;color:#d5dbef}}
+.def{{background:#1d2a52;border-radius:3mm;padding:5mm 7mm;font-size:21pt;line-height:1.35}} .def b{{color:#fff}}
 .band{{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;padding:5mm 16mm 0}}
 .k{{background:#fff;border-radius:3mm;padding:3.5mm 5mm;border:.4mm solid #dde1ea}}
 .k .q{{font-size:15pt;color:#5a6377;font-weight:600}}
@@ -50,11 +49,12 @@ tr.hl td{{background:#e9ecf3;font-weight:700}} tr.ref td{{color:#5a6377;font-sty
 .foot p{{font-size:14pt;line-height:1.3;color:#4a5268}}
 .qrb{{display:flex;gap:4mm;align-items:center}} .qr{{width:30mm}} .qrb p{{font-size:14pt}}
 </style></head><body>
-<div class="hdr">
+<div class="hdr"><div>
 <div class="kick">02269 Process Mining, DTU · Group 12 · Case: Nykredit</div>
 <h1>Most of Time&#8209;to&#8209;Yes is spent in two queues</h1>
-<div class="hrow"><div><div class="auth">Kate O'Reilly, Birgir Snær Ingason, Lukas Alexander Hjortenfeldt, Nuzhat Zahan, Marc Estañol Altadill</div></div>
-<div class="def"><b>Time-to-Yes</b> is the number of calendar days from a customer's financing request to the loan recommendation. Nykredit's target is <b>25 days</b>.</div></div></div>
+<div class="auth">Kate O'Reilly, Birgir Snær Ingason, Lukas Alexander Hjortenfeldt, Nuzhat Zahan, Marc Estañol Altadill</div></div>
+<div class="def"><b>Time-to-Yes</b> is the number of calendar days from a customer's financing request to the loan recommendation. Nykredit's target is <b>25 days</b>; today's median is 41.8 days.</div>
+</div>
 <div class="band">
 <div class="k"><div class="q">Where are the delays?</div><b class="red">61%</b><p>of all waiting sits in two queues: <span class="red">① result handover</span> and <span class="red">② wait to recalculate</span>.</p></div>
 <div class="k"><div class="q">What causes the rework?</div><b class="red">58%</b><p>of loans are calculated a second time. Nykredit's documented process allows it.</p></div>
