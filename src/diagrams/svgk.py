@@ -10,7 +10,7 @@ class S:
         h='stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"' if halo else ''
         s.text(x,y,t,size,fill,anchor,weight,extra=h)
     def svg(s):
-        defs='''<defs>'''+''.join(f'<marker id="ar{c[1:]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="17" markerHeight="17" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>' for c in [BLUE,ORANGE,RED,GREY,INK,NAVY,'#7d8ad6'])+''.join(f'<marker id="as{c[1:]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>' for c in [BLUE,ORANGE,RED,GREY,INK,NAVY])+'</defs>'
+        defs='''<defs>'''+''.join(f'<marker id="ar{c[1:]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="17" markerHeight="17" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>' for c in [BLUE,ORANGE,RED,GREY,INK,NAVY,'#7d8ad6','#3b4257','#9aa3b5'])+''.join(f'<marker id="as{c[1:]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>' for c in [BLUE,ORANGE,RED,GREY,INK,NAVY,'#3b4257','#9aa3b5'])+'</defs>'
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {s.y0} {s.w} {s.h}" width="100%">{defs}'+'\n'.join(s.b)+'</svg>'
     def path(s,d,color,w,dash=None,arrow=True,op=1):
         a=(f'marker-end="url(#{"as" if w<=3.2 else "ar"}{color[1:]})"') if arrow else ''

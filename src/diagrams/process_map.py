@@ -1,89 +1,42 @@
+"""Hero process map: loans and valuations, left to right, intake and closing collapsed."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..')); sys.path.insert(0, os.path.dirname(__file__))
 import pandas as pd
 from common import *; from svgk import *
-le=pd.read_csv('data/loan_events.csv',parse_dates=['timestamp']).sort_values(['loan_case_id','timestamp','event_id'])
-ve=pd.read_csv('data/valuation_events.csv',parse_dates=['timestamp']).sort_values(['valuation_case_id','timestamp'])
+SL='#3b4257'; LSL='#e9ecf3'; G='#9aa3b5'
 x=pd.read_pickle('outputs/x.pkl')
-def edges(df,cid):
-    g=df.groupby(cid); df=df.assign(n=g.activity.shift(-1),dt=(g.timestamp.shift(-1)-df.timestamp).dt.total_seconds()/86400)
-    return {(a,b):(c,m) for (a,b),(c,m) in df.dropna(subset=['n']).groupby(['activity','n']).dt.agg(['count','median']).iterrows()}
-E=edges(le,'loan_case_id'); E.update(edges(ve,'valuation_case_id'))
-cnt=pd.concat([le.activity,ve.activity]).value_counts()
-def fmt(d): return (f'{d*1440:.0f} min' if d<1/24 else f'{d*24:.0f} h') if d<1 else f'{d:.1f} d'
-NW,NH=174,56
-P={'Financing Request Received':(115,70),'Initiate Case in Scoutz360':(335,70),'Collect Customer and Financial Documentation':(555,70),'Update Customer Information':(775,70),'Create Loan Case and Register Financing Details':(985,70),
-'Prepare Initial Financing Calculation':(985,270),'Order Property Valuation in Vurderingsbestilling':(700,270),'Receive Valuation Result':(355,270),'Update Loan Case with Valuation and LTV':(95,270),
-'Perform Property Valuation':(640,395),'Submit Valuation Result':(415,395),
-'Submit Loan Case for Approval':(95,560),'Credit Approval Completed':(355,560),'Finalize Financing Calculation and Recommendation':(615,560),'Loan Recommendation Completed':(875,560)}
-s=S(1080,592,30)
-def wd(c): return 1.2+7*c/12367
-def ed(a,b,d,lx,ly,anchor='middle',color=BLUE,dash=None,hot=False,txt=None,op=0.75):
-    c,m=E[(a,b)]
-    s.path(d,color,wd(c) if not hot else 7,dash,op=1 if hot else op)
-    t=txt or f'{int(c):,} · {fmt(m)}'
-    s.label(lx,ly,t,size=19.5 if hot else 17,fill=RED if hot else INK2,anchor=anchor,weight=700 if hot else 500)
-A=list(P)
-r1=A[:5]
-# corridor arcs first
-U,Pc=A[8],A[5]
-# row1
-for i in range(4):
-    a,b=r1[i],r1[i+1]; x1=P[a][0]+78; x2=P[b][0]-78-2
-    c,m=E[(a,b)]
-    s.path(f'M{x1},70 L{x2-2},70',BLUE,wd(c),op=0.75)
-    s.label((x1+x2)/2,57,fmt(m),size=15.5)
-
-s.add(f'<circle cx="10" cy="70" r="8" fill="{BLUE}"/>'); s.path(f'M18,70 L{115-78-1},70',BLUE,2.5)
-# Create->Prepare
-s.path(f'M985,{70+NH/2} L985,{270-NH/2-2}',BLUE,wd(12358),op=0.75)
-# Prepare->Order
-ed(Pc,A[6],f'M{985-NW/2},270 L{700+NW/2+4},270',842,300,txt='2.3 d')
-# Order->Receive
-ed(A[6],A[7],f'M{700-NW/2},270 L{355+NW/2+4},270',527,258)
-# Receive->Update
-ed(A[7],U,f'M{355-NW/2},270 L{95+NW/2+4},270',225,258,txt='12,754')
-# reorder self loop on Order (top)
-c,m=E[(A[6],A[6])]
-s.path(f'M{700-40},{270-NH/2} C{700-40},{270-NH/2-45} {700+40},{270-NH/2-45} {700+40},{270-NH/2-2}',BLUE,wd(c),op=0.75)
-s.label(700,270-NH/2-50,f're-order {int(c):,} · {fmt(m)}',size=17)
-# E2O order->perform
-s.path(f'M{700-20},{270+NH/2} L{640+10},{395-NH/2-2}',ORANGE,3,dash='7 5')
-s.label(705,340,f'queue {fmt(x.queue.median())}',anchor='start',size=17)
-c,m=E[('Perform Property Valuation','Submit Valuation Result')]
-s.path(f'M{640-NW/2},395 L{415+NW/2+2},395',ORANGE,wd(c),op=0.9); s.label(527,447,f'{fmt(m)}',size=17)
-# handover
-s.path(f'M{415-30},{395-NH/2} L{355+10},{270+NH/2+3}',RED,7,dash='9 7')
-s.label(335,326,f'① handover · median {fmt(x.handover.median())}',size=18.5,fill=RED,anchor='end',weight=700)
-s.label(335,345,'Submit (valuation) → Receive (loan)',size=14.5,fill=RED,anchor='end',weight=500)
-# recalc loop: Update top -> arc in corridor -> Prepare top? Prepare top has Create arrow; enter Prepare left-top
-c,m=E[(U,Pc)]
-s.path(f'M{95+20},{270-NH/2} C{95+20},150 {500},160 {760},160 S{945},175 {945},{270-NH/2-3}',RED,7)
-s.label(480,148,f'② wait to recalculate · {int(c):,} loans · median {fmt(m)}',size=18.5,fill=RED,weight=700)
-# row3
-r3=A[11:15]
-for i in range(3):
-    a,b=r3[i],r3[i+1]; x1=P[a][0]+NW/2; x2=P[b][0]-NW/2-2; c,m=E[(a,b)]
-    s.path(f'M{x1},560 L{x2},560',BLUE,wd(c),op=0.75)
-s.path(f'M{875+NW/2},560 L{1034},560',BLUE,2.5); s.add(f'<circle cx="1050" cy="560" r="10" fill="none" stroke="{BLUE}" stroke-width="3"/><circle cx="1050" cy="560" r="5.5" fill="{BLUE}"/>')
-# Update->Submit appr
-s.path(f'M75,{270+NH/2} L75,{560-NH/2-4}',BLUE,wd(3877),op=0.75)
-# Prepare->Submit appr: down then left in corridor y=480
-c,m=E[(Pc,A[11])]
-s.path(f'M985,{270+NH/2} L985,475 Q985,485 975,485 L160,485 Q150,485 150,495 L150,{560-NH/2-2}',BLUE,wd(c),op=0.75)
-s.label(700,476,f'calculate once → approval · {int(c):,}',size=17)
-# nodes
-for a,(px,py) in P.items():
-    nw=156 if a in r1 else NW
-    v=a in ('Perform Property Valuation','Submit Valuation Result')
-    s.add(f'<rect x="{px-nw/2}" y="{py-NH/2}" width="{nw}" height="{NH}" rx="9" fill="{LORANGE if v else LBLUE}" stroke="{ORANGE if v else BLUE}" stroke-width="2.4"/>')
-    s.text(px,py-3,MAP[a],size=16.5,weight=600)
-    s.text(px,py+16,f'{cnt[a]:,}',size=14.5,fill=INK2)
-# legend
-ly=612
-s.add(f'<rect x="10" y="{ly-13}" width="26" height="15" rx="4" fill="{LBLUE}" stroke="{BLUE}" stroke-width="2"/>'); s.text(44,ly,'Loan object',14,INK2,'start')
-s.add(f'<rect x="180" y="{ly-13}" width="26" height="15" rx="4" fill="{LORANGE}" stroke="{ORANGE}" stroke-width="2"/>'); s.text(214,ly,'Valuation object',14,INK2,'start')
-s.path(f'M400,{ly-5} L448,{ly-5}',GREY,3,dash='6 4',arrow=False); s.text(456,ly,'cross-object edge',14,INK2,'start')
-s.text(1070,ly,'label: cases · median wait · width ∝ cases · edges < 2,500 hidden',14,INK2,'end')
-open('figures/map.svg','w').write(s.svg())
-
-s2=s.svg().replace('<svg ','<svg ',1)
+s=S(1318,445,8)
+W,H=132,80; y=218; y2=370
+P={'intake':(72,'Intake'),'prep':(265,'Calculate'),'order':(458,'Order\nvaluation'),'recv':(870,'Receive\nresult'),'upd':(1065,'Update\nloan'),'appr':(1248,'Approve')}
+V={'perf':(565,'Perform\nvaluation'),'sub':(780,'Submit\nresult')}
+def wd(c): return 2+12*c/12367
+def box(x0,y0,lab,v=False,sub=None):
+    s.add(f'<rect x="{x0-W/2}" y="{y0-H/2}" width="{W}" height="{H}" rx="10" fill="{LORANGE if v else LSL}" stroke="{ORANGE if v else SL}" stroke-width="3"/>')
+    l=lab.split('\n'); off=-(len(l)-1)*12
+    for i,t in enumerate(l): s.text(x0,y0+9+off*1.15+i*27,t,24,INK,weight=600)
+def lab(x0,y0,t,size=22,fill=INK2,anchor='middle',w=500): s.label(x0,y0,t,size,fill,anchor,w)
+def ln(d,c,w,dash=None): s.path(d,c,w,dash)
+X=lambda k:P[k][0]
+# main-row edges
+ln(f'M{X("intake")+W/2},{y} L{X("prep")-W/2-3},{y}',SL,wd(12358))
+ln(f'M{X("prep")+W/2},{y} L{X("order")-W/2-3},{y}',SL,wd(12030)); lab((X("prep")+X("order"))/2,y-14,'2 d')
+ln(f'M{X("recv")+W/2},{y} L{X("upd")-W/2-3},{y}',SL,wd(12754))
+ln(f'M{X("upd")+W/2},{y} L{X("appr")-W/2-3},{y}',SL,wd(3877+300))
+# re-order self loop
+o=X('order'); ln(f'M{o-35},{y-H/2} C{o-35},{y-H/2-58} {o+35},{y-H/2-58} {o+35},{y-H/2-4}',G,4); lab(o+44,y-H/2-34,'re-order · 11 d',22,INK2,'start')
+# valuation lane
+ln(f'M{o+30},{y+H/2} L{V["perf"][0]-25},{y2-H/2-4}',ORANGE,3.5,dash='9 6'); lab(o-8,y+H/2+62,f'queue {x.queue.median():.0f} d',22,INK2,'end')
+ln(f'M{V["perf"][0]+W/2},{y2} L{V["sub"][0]-W/2-3},{y2}',ORANGE,wd(15078)); lab((V["perf"][0]+V["sub"][0])/2,y2-14,'23 min',22)
+# handover 1
+sx=V['sub'][0]; ln(f'M{sx+30},{y2-H/2} L{X("recv")-40},{y+H/2+4}',RED,9,dash='12 8')
+lab(X('recv')+2,y2-4,f'① handover',26,RED,'start',700); lab(X('recv')+2,y2+24,f'median {x.handover.median():.0f} d',24,RED,'start',600)
+# loop 2: Update -> Prepare over the top
+u=X('upd'); p=X('prep')
+ln(f'M{u},{y-H/2} C{u},{40} {p},{40} {p},{y-H/2-5}',RED,10)
+lab((u+p)/2,40,'② wait to recalculate · median 31 d · 58% of loans',26,RED,'middle',700)
+# after recalculation -> approval (bottom route)
+yb=436
+ln(f'M{p},{y+H/2} L{p},{yb-12} Q{p},{yb} {p+12},{yb} L{X("appr")-12},{yb} Q{X("appr")},{yb} {X("appr")},{yb-12} L{X("appr")},{y+H/2+4}',G,wd(6501))
+lab(1080,yb-12,'after recalculating, to approval',21,INK2)
+for k,(xx,l) in P.items(): box(xx,y,l)
+for k,(xx,l) in V.items(): box(xx,y2,l,v=True)
+open('figures/v3_map.svg','w').write(s.svg())

@@ -1,4 +1,5 @@
-"""All matplotlib charts used on the poster (SVG into figures/).
+"""Supporting charts that are not on the poster (noise sweep, funnel plot, dotted chart,
+earlier chart versions). Written to figures/supplementary/.
 """
 import pandas as pd, numpy as np, json, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -6,7 +7,7 @@ from common import *
 plt.rcParams.update({'font.family':'Inter','font.size':11.5,'axes.edgecolor':'#c9ceda','axes.labelcolor':INK2,'xtick.color':INK2,'ytick.color':INK2,'axes.spines.top':False,'axes.spines.right':False,'svg.fonttype':'none','axes.titlesize':14,'axes.titleweight':600,'axes.titlecolor':INK,'axes.titlelocation':'left','axes.linewidth':1,'xtick.major.size':0,'ytick.major.size':0,'axes.labelsize':11.5})
 W=4.15
 d=json.load(open('outputs/disc.json')); p=json.load(open('outputs/perf.json'))
-def save(f,n): f.savefig(f'figures/{n}.svg',transparent=True,bbox_inches='tight',pad_inches=0.04); f.savefig(f'figures/{n}.png',dpi=70,bbox_inches='tight')
+def save(f,n): f.savefig(f'figures/supplementary/{n}.svg',transparent=True,bbox_inches='tight',pad_inches=0.04); f.savefig(f'figures/supplementary/{n}.png',dpi=70,bbox_inches='tight')
 # 1 noise sweep
 sw=json.load(open('outputs/sweep.json'))
 f,ax=plt.subplots(figsize=(W,1.9))

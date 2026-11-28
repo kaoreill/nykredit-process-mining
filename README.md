@@ -28,20 +28,28 @@ google-chrome --headless --no-pdf-header-footer --print-to-pdf=poster/poster.pdf
 The full pipeline takes about a minute. Intermediate results (JSON, pickles, PNML models,
 console logs) go to `outputs/`, charts and diagrams to `figures/`.
 
+## What is on the poster and what is only here
+
+The poster keeps the conclusions; this repository keeps the evidence. The algorithm
+benchmark and noise sweep, the full 15-place Petri net, its reachability graph, the alignment
+deviation counts and the processor statistics (funnel plot, overdispersion test, ICC,
+bias-corrected Cramér's V) are in `outputs/` and `figures/supplementary/`.
+
 ## Pipeline
 
-| Script | What it does | Poster section |
+| Script | What it does | Used on poster |
 |---|---|---|
-| `src/01_linking_checks.py` | Joins orders ↔ valuations on (property, timestamp), checks it is 1:1, links results to loans, counts never-received valuations, re-order timing, weekend events | §1, §6 |
-| `src/02_discovery.py` | Builds the to-be workflow net; benchmarks Alpha, Heuristics, IM, IMf (fitness, precision, soundness) | §3, §4 |
-| `src/02b_noise_sweep.py` | IM noise-threshold sweep used to choose 0.2 | §3 |
-| `src/03_verification.py` | Reachability graph, safeness, deadlocks, Woflan soundness, token-game playout | §4 |
-| `src/04_conformance.py` | Alignments and token replay against the documented to-be and the "calculate once" model | §4, §5 |
-| `src/05_performance.py` | Time-to-Yes, loop flag, handover lag, weekday batching, attribute tests, what-if | §6, §7, §9 |
-| `src/06_waiting_decomposition.py` | Exact partition of each loan's timeline into waiting categories | §6 |
-| `src/07_root_cause.py` | Funnel limits, overdispersion, bias-corrected Cramér's V, random-intercept logit (ICC), LR test | §8 |
-| `src/08_charts.py` | Matplotlib charts (SVG) | all |
-| `src/diagrams/*.py` | Hand-placed SVGs: object-centric DFG, Petri net, object model; QR code to this repo | §1, §2, §4 |
+| `src/01_linking_checks.py` | Joins orders ↔ valuations on (property, timestamp), checks it is 1:1, links results to loans, counts never-received valuations, re-order timing, weekend events | method |
+| `src/02_discovery.py` | Builds the to-be workflow net; benchmarks Alpha, Heuristics, IM, IMf (fitness, precision, soundness) | method, model |
+| `src/02b_noise_sweep.py` | IM noise-threshold sweep used to choose 0.2 | method |
+| `src/03_verification.py` | Reachability graph, safeness, deadlocks, Woflan soundness, token-game playout | model |
+| `src/04_conformance.py` | Alignments and token replay against the documented to-be and the "calculate once" model | conformance |
+| `src/05_performance.py` | Time-to-Yes, loop flag, handover lag, weekday batching, attribute tests, what-if | KPIs, charts, what-if |
+| `src/06_waiting_decomposition.py` | Exact partition of each loan's timeline into waiting categories | waiting split |
+| `src/07_root_cause.py` | Funnel limits, overdispersion, bias-corrected Cramér's V, random-intercept logit (ICC), LR test | limitations line |
+| `src/08_poster_charts.py` | Charts on the poster (SVG), sized for A1 | all |
+| `src/09_supplementary_charts.py` | Supporting charts not on the poster: noise sweep, funnel plot, dotted chart, Time-to-Yes curves | repo only |
+| `src/diagrams/*.py` | Hand-placed SVGs: process map, Petri net; QR code to this repo | |
 | `poster/build_poster.py` | Assembles the A1 poster as HTML (prints to one A1 page) | |
 
 ## Definitions
