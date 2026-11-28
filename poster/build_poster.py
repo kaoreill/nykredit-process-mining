@@ -52,9 +52,8 @@ tr.hl td{{background:#e9ecf3;font-weight:700}} tr.ref td{{color:#5a6377;font-sty
 </style></head><body>
 <div class="hdr">
 <div class="kick">02269 Process Mining, DTU · Group 12 · Case: Nykredit</div>
-<h1>Two queues, not the valuation, decide Time&#8209;to&#8209;Yes</h1>
-<div class="hrow"><div><div class="auth">Kate O'Reilly, Birgir Snær Ingason, Lukas Alexander Hjortenfeldt, Nuzhat Zahan, Marc Estañol Altadill</div>
-<div class="data"><b>Synthetic but representative data from Nykredit:</b> 202,833 events for 12,367 loans and 15,078 property valuations, January 2024 to April 2025.</div></div>
+<h1>Most of Time&#8209;to&#8209;Yes is spent in two queues</h1>
+<div class="hrow"><div><div class="auth">Kate O'Reilly, Birgir Snær Ingason, Lukas Alexander Hjortenfeldt, Nuzhat Zahan, Marc Estañol Altadill</div></div>
 <div class="def"><b>Time-to-Yes</b> is the number of calendar days from a customer's financing request to the loan recommendation. Nykredit's target is <b>25 days</b>.</div></div></div>
 <div class="band">
 <div class="k"><div class="q">Where are the delays?</div><b class="red">61%</b><p>of all waiting sits in two queues: <span class="red">① result handover</span> and <span class="red">② wait to recalculate</span>.</p></div>

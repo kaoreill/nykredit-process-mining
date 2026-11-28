@@ -1,4 +1,4 @@
-# Two queues, not the valuation, decide Time-to-Yes
+# Most of Time-to-Yes is spent in two queues
 
 Code for our 02269 Process Mining (DTU) poster on the Nykredit property-valuation case:
 object-centric process mining of 202,833 events (12,367 loans, 15,078 valuations,
