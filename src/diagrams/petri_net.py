@@ -1,4 +1,4 @@
-"""Documented to-be process as a Petri net (intake and closing collapsed; full net in outputs/tobe.pnml)."""
+"""Documented to-be process as a Petri net (intake collapsed; full net in outputs/tobe.pnml)."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..')); sys.path.insert(0, os.path.dirname(__file__))
 from common import *; from svgk import *
 SL='#3b4257'; LSL='#e9ecf3'
@@ -12,7 +12,7 @@ def trans(x,y,lab,red=False,dash=False):
     c=RED if red else SL
     s.add(f'<rect x="{x-TW/2}" y="{y-TH/2}" width="{TW}" height="{TH}" rx="4" fill="{"#fbe9e5" if red else LSL}" stroke="{c}" stroke-width="{3.4 if red else 2.6}" {"stroke-dasharray=\"8 5\"" if dash else ""}/>')
     l=lab.split('\n')
-    for i,t in enumerate(l): s.text(x,y+8+i*23-(len(l)-1)*11.5,t,20,RED if red else INK,weight=600 if red else 500)
+    for i,t in enumerate(l): s.text(x,y+8+i*25-(len(l)-1)*12.5,t,22,RED if red else INK,weight=600 if red else 500)
 def tau(x,y,name):
     s.add(f'<rect x="{x-7}" y="{y-22}" width="14" height="44" fill="{SL}"/>'); s.text(x+16,y+8,'τ',22,INK,'start',600); s.text(x,y+48,name,18,INK2)
 def arc(x1,y1,x2,y2): s.path(f'M{x1},{y1} L{x2},{y2}',SL,2.4)

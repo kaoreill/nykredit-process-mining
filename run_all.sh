@@ -16,6 +16,7 @@ python src/06_waiting_decomposition.py > outputs/06_waiting_decomposition.txt
 python src/07_root_cause.py          > outputs/07_root_cause.txt
 python src/08_poster_charts.py
 python src/09_supplementary_charts.py
+python src/diagrams/object_model.py
 python src/diagrams/process_map.py
 python src/diagrams/petri_net.py
 python src/diagrams/qr_code.py

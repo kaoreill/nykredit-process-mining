@@ -30,10 +30,11 @@ console logs) go to `outputs/`, charts and diagrams to `figures/`.
 
 ## What is on the poster and what is only here
 
-The poster keeps the conclusions; this repository keeps the evidence. The algorithm
-benchmark and noise sweep, the full 15-place Petri net, its reachability graph, the alignment
-deviation counts and the processor statistics (funnel plot, overdispersion test, ICC,
-bias-corrected Cramér's V) are in `outputs/` and `figures/supplementary/`.
+The poster shows the main evidence (process map, waiting split, Petri net, conformance,
+discovery benchmark, processor funnel plot, verification). The full 15-place Petri net, its
+reachability graph, alignment deviation counts and the detailed processor statistics
+(overdispersion test, ICC, bias-corrected Cramér's V) are in `outputs/`; extra charts are in
+`figures/supplementary/`.
 
 ## Pipeline
 
@@ -47,9 +48,9 @@ bias-corrected Cramér's V) are in `outputs/` and `figures/supplementary/`.
 | `src/05_performance.py` | Time-to-Yes, loop flag, handover lag, weekday batching, attribute tests, what-if | KPIs, charts, what-if |
 | `src/06_waiting_decomposition.py` | Exact partition of each loan's timeline into waiting categories | waiting split |
 | `src/07_root_cause.py` | Funnel limits, overdispersion, bias-corrected Cramér's V, random-intercept logit (ICC), LR test | limitations line |
-| `src/08_poster_charts.py` | Charts on the poster (SVG), sized for A1 | all |
-| `src/09_supplementary_charts.py` | Supporting charts not on the poster: noise sweep, funnel plot, dotted chart, Time-to-Yes curves | repo only |
-| `src/diagrams/*.py` | Hand-placed SVGs: process map, Petri net; QR code to this repo | |
+| `src/08_poster_charts.py` | Charts on the poster (SVG), including the noise sweep and processor funnel plot | all |
+| `src/09_supplementary_charts.py` | Supporting charts not on the poster (dotted chart, earlier chart versions) | repo only |
+| `src/diagrams/*.py` | Hand-placed SVGs: process map, Petri net, object model; QR code to this repo | |
 | `poster/build_poster.py` | Assembles the A1 poster as HTML (prints to one A1 page) | |
 
 ## Definitions
