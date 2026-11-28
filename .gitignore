@@ -1,0 +1,10 @@
+# Nykredit case data is not redistributed: put the five CSVs in data/ yourself
+data/*.csv
+# generated
+outputs/
+figures/*.png
+poster/poster.html
+poster/poster.pdf
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,15 @@
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..')); sys.path.insert(0, os.path.dirname(__file__))
+from common import *; from svgk import *
+s=S(560,262)
+def box(x,y,w,h,title,sub,ev,c,lc):
+    s.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{lc}" stroke="{c}" stroke-width="2.6"/>')
+    s.add(f'<path d="M{x},{y+34} L{x},{y+10} Q{x},{y} {x+10},{y} L{x+w-10},{y} Q{x+w},{y} {x+w},{y+10} L{x+w},{y+34} Z" fill="{c}"/>')
+    s.text(x+w/2,y+24,title,19,'#fff',weight=700)
+    s.text(x+w/2,y+60,sub,18,INK,weight=600); s.text(x+w/2,y+84,ev,15,INK2)
+box(4,10,190,98,'Loan','12,367 objects','13 event types',BLUE,LBLUE)
+box(366,10,190,98,'Valuation','15,078 objects','2 event types',ORANGE,LORANGE)
+box(185,152,190,98,'Property','11,953 objects','master data',AQUA,'#d9f3ec')
+s.path('M196,59 L364,59',INK2,2.4,arrow=False); s.label(280,48,'1 : 1–4',17,INK,weight=700); s.label(280,82,'via orders (E2O)',15,INK2)
+s.path('M120,110 L215,150',INK2,2.4,arrow=False); s.label(146,146,'n : 1',16,INK,weight=600)
+s.path('M440,110 L345,150',INK2,2.4,arrow=False); s.label(414,146,'n : 1',16,INK,weight=600)
+open('figures/om.svg','w').write(s.svg())
