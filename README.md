@@ -41,7 +41,7 @@ console logs) go to `outputs/`, charts and diagrams to `figures/`.
 | `src/06_waiting_decomposition.py` | Exact partition of each loan's timeline into waiting categories | §6 |
 | `src/07_root_cause.py` | Funnel limits, overdispersion, bias-corrected Cramér's V, random-intercept logit (ICC), LR test | §8 |
 | `src/08_charts.py` | Matplotlib charts (SVG) | all |
-| `src/diagrams/*.py` | Hand-placed SVGs: object-centric DFG, Petri net, object model | §1, §2, §4 |
+| `src/diagrams/*.py` | Hand-placed SVGs: object-centric DFG, Petri net, object model; QR code to this repo | §1, §2, §4 |
 | `poster/build_poster.py` | Assembles the A1 poster as HTML (prints to one A1 page) | |
 
 ## Definitions

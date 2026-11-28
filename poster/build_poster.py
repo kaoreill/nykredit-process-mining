@@ -71,7 +71,8 @@ C.append(f'''<div class="card lim"><div class="lab"><span>LIMITATIONS</span></di
 <li>Calendar-day Time-to-Yes vs business-day batching.</li>
 <li>No rejections: 1,102 loans skip approval (11,293 submit events come from 11,265 loans); all end in a recommendation.</li>
 <li>What-if assumes nothing else (documents, backlog) causes the wait.</li>
-<li>Processor effect is observational.</li></ul></div>''')
+<li>Processor effect is observational.</li></ul>
+<div class="code"><div class="qr">{svg('qr')}</div><div><div class="lab" style="margin:0 0 1mm"><span>CODE &amp; PIPELINE</span></div><p class="small"><b>github.com/kaoreill/<br>nykredit-process-mining</b></p><p class="cap">Every number and figure, from raw CSVs to this poster.</p></div></div></div>''')
 C.append(f'''<div class="card refs"><div class="lab"><span>TOOLS AND REFERENCES</span></div>
 <p class="small"><b>pm4py 2.7</b>: miners, alignments, Woflan. <b>Celonis OCPM</b>: same conformance (57%); used for pilot monitoring.</p>
 <ol class="ref">
@@ -136,6 +137,8 @@ ol.recl{{padding-left:6mm;font-size:14.5pt;margin-bottom:2.5mm}} ol.recl li{{mar
 .succ{{font-size:14pt;background:#1d2a52;border-radius:2mm;padding:2.5mm 3mm}} .succ b{{color:#5ce1a2}}
 .whatif{{background:#fff;border-radius:2mm;padding:2.5mm}}
 .card.lim{{border-top-color:#c23925}} ul.lim{{list-style:none;font-size:14pt}} ul.lim li{{margin-bottom:1.6mm;padding-left:4mm;text-indent:-4mm}} ul.lim li:before{{content:"• ";color:#c23925}}
+
+.code{{display:flex;gap:4mm;align-items:center;margin-top:auto;padding-top:3mm;border-top:.3mm solid #e3e6ee}} .qr{{width:30mm;flex:none}}
 ol.ref{{padding-left:6mm;font-size:12pt;line-height:1.3;color:#3b4257;margin-top:1mm}} ol.ref li{{margin-bottom:1mm}}
 </style></head><body>
 <div class="hdr"><div>

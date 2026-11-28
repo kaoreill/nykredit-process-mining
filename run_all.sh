@@ -18,6 +18,7 @@ python src/08_charts.py
 python src/diagrams/object_model.py
 python src/diagrams/process_map.py
 python src/diagrams/petri_net.py
+python src/diagrams/qr_code.py
 python poster/build_poster.py
 echo "Done. Open poster/poster.html in Chrome and print to PDF (page size is set to A1),"
 echo "or: google-chrome --headless --no-pdf-header-footer --print-to-pdf=poster/poster.pdf poster/poster.html"
